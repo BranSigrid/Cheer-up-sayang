@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--pink:#ff6fa5;
+--bg1:#ffd6e7;
+--bg2:#ffc0cb;
+--bg3:#ffe4ec;
+}
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+height:100vh;
+overflow:hidden;
+color:white;
+text-align:center;
+transition:1s;
+}
+
+/* DARK MODE */
+.dark{
+--bg1:#1e1e1e;
+--bg2:#2a2a2a;
+--bg3:#111;
+}
+
+/* INTRO */
+.intro{
+position:fixed;
+width:100%;
+height:100%;
+background:#ffb6c1;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:10;
+transition:1s;
+}
+
+.intro h1{
+font-family:'Pacifico';
+}
+
+.gift{
+font-size:60px;
+cursor:pointer;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+/* MAIN */
+.container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+opacity:0;
+transition:1.5s;
+width:90%;
+max-width:400px;
+}
+
+h1{
+font-family:'Pacifico';
+}
+
+/* MESSAGE */
+.message{
+min-height:70px;
+margin-top:15px;
+}
+
+/* BUTTONS */
+.btn{
+margin-top:10px;
+padding:10px 20px;
+border:none;
+border-radius:25px;
+background:var(--pink);
+color:white;
+cursor:pointer;
+}
+
+/* LOVE BAR */
+.meter{
+margin-top:15px;
+height:10px;
+background:rgba(255,255,255,0.3);
+border-radius:10px;
+overflow:hidden;
+}
+.fill{
+height:100%;
+width:0%;
+background:#ff4d88;
+transition:.5s;
+}
+
+/* MUSIC */
+.music{
+margin-top:15px;
+}
+.bars{
+display:flex;
+justify-content:center;
+gap:4px;
+margin-top:5px;
+}
+.bar{
+width:4px;
+height:10px;
+background:white;
+animation:wave 1s infinite;
+}
+.bar:nth-child(2){animation-delay:.2s;}
+.bar:nth-child(3){animation-delay:.4s;}
+.bar:nth-child(4){animation-delay:.6s;}
+
+@keyframes wave{
+0%,100%{height:10px;}
+50%{height:25px;}
+}
+
+/* CHAT */
+.chat{
+margin-top:15px;
+background:rgba(255,255,255,0.2);
+padding:10px;
+border-radius:15px;
+height:100px;
+overflow:auto;
+font-size:.9em;
+}
+
+/* FLOATING */
+.float{
+position:absolute;
+animation:float 6s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* TAP HEART */
+.tap{
+position:absolute;
+animation:pop 1s forwards;
+}
+@keyframes pop{
+0%{transform:scale(0);opacity:1;}
+100%{transform:scale(2);opacity:0;}
+}
+
+/* SECRET */
+.secret{
+position:fixed;
+bottom:10px;
+right:10px;
+opacity:0;
+}
+
+/* MUSIC BOX */
+.music-box{
+margin-top:20px;
+padding:15px;
+border-radius:20px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+box-shadow:0 8px 30px rgba(0,0,0,0.2);
+}
+
+/* VISUALIZER */
+.visualizer{
+display:flex;
+justify-content:center;
+align-items:flex-end;
+gap:4px;
+height:50px;
+margin-top:10px;
+}
+
+/* BARS */
+.bar{
+width:4px;
+height:10px;
+background:white;
+border-radius:5px;
+transition:0.2s;
+}
+
+/* ACTIVE ANIMATION */
+.bar.active{
+animation:equalize 0.8s infinite ease-in-out;
+}
+
+/* RANDOM HEIGHT ANIMATION */
+@keyframes equalize{
+0%{height:10px;}
+50%{height:40px;}
+100%{height:15px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+<h1>Hey my love 💖</h1>
+<p>Tap the gift...</p>
+<div class="gift" onclick="openGift()">🎁</div>
+</div>
+
+<!-- MAIN -->
+<div class="container" id="app">
+<h1>For You 🌸</h1>
+
+<p class="message" id="message"></p>
+
+<button class="btn" onclick="nextMsg()">Tap for love 💌</button>
+<button class="btn" onclick="toggleMode()">Mood 🌙</button>
+<button class="btn" onclick="talk()">Talk to me 💬</button>
+
+<div class="meter"><div class="fill" id="fill"></div></div>
+
+<div class="music-box">
+    <button class="btn" onclick="toggleMusic()">🎵 Play / Pause</button>
+
+    <audio id="audio" loop>
+        <source src="@georgemichael - Careless Whisper (Lyrics).mp3">
+    </audio>
+
+    <div class="visualizer" id="visualizer">
+        <!-- 20 bars -->
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+</div>
+
+<div class="chat" id="chat"></div>
+
+</div>
+
+<!-- SECRET -->
+<button class="secret" id="secret" onclick="secretMsg()">💖</button>
+
+<script>
+const msgs=[
+"You’ve done enough today… rest 💕",
+"I’m really proud of you 🥺",
+"You’re never alone 💖",
+"You matter. Always 🌸",
+"Come here… *hug* 🤍"
+];
+
+const replies=[
+"I'm here… tell me everything 💬",
+"It’s okay to feel like this 🥺",
+"You don’t have to be strong rn 💖",
+"I’ll stay with you 🤍"
+];
+
+let love=0;
+
+/* OPEN */
+function openGift(){
+document.getElementById("intro").style.opacity=0;
+setTimeout(()=>{
+intro.style.display="none";
+app.style.opacity=1;
+type("Hey… I made this to make you smile 💖");
+},800);
+}
+
+/* TYPE */
+function type(text){
+let i=0;
+let el=document.getElementById("message");
+el.innerHTML="";
+let int=setInterval(()=>{
+el.innerHTML+=text[i];
+i++;
+if(i>=text.length) clearInterval(int);
+},35);
+}
+
+/* MESSAGE */
+function nextMsg(){
+let m=msgs[Math.floor(Math.random()*msgs.length)];
+type(m);
+
+love+=10;
+fill.style.width=love+"%";
+
+if(love>=100){
+type("You’re fully recharged… but I’ll still love you forever 💖");
+secret.style.opacity=1;
+}
+}
+
+/* CHAT */
+function talk(){
+let c=document.getElementById("chat");
+let r=replies[Math.floor(Math.random()*replies.length)];
+c.innerHTML+="<div>"+r+"</div>";
+c.scrollTop=c.scrollHeight;
+}
+
+/* MUSIC */
+function play(){
+audio.play();
+}
+
+/* MODE */
+function toggleMode(){
+document.body.classList.toggle("dark");
+}
+
+/* FLOAT */
+setInterval(()=>{
+let f=document.createElement("div");
+f.className="float";
+f.innerHTML=Math.random()>0.5?"💖":"🌸";
+f.style.left=Math.random()*100+"vw";
+f.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),6000);
+},300);
+
+/* TAP */
+document.addEventListener("click",e=>{
+let t=document.createElement("div");
+t.className="tap";
+t.innerHTML="💋";
+t.style.left=e.clientX+"px";
+t.style.top=e.clientY+"px";
+document.body.appendChild(t);
+setTimeout(()=>t.remove(),1000);
+});
+
+/* SECRET */
+function secretMsg(){
+type("Plot twist… I’ll always be here for you. I love you 💖");
+}
+
+const audio = document.getElementById("audio");
+const bars = document.querySelectorAll(".bar");
+
+let playing = false;
+
+function toggleMusic(){
+    if(!playing){
+        audio.play();
+        startBars();
+    } else {
+        audio.pause();
+        stopBars();
+    }
+    playing = !playing;
+}
+
+/* Animate bars */
+function startBars(){
+    bars.forEach((bar, i)=>{
+        bar.classList.add("active");
+
+        setInterval(()=>{
+            let height = Math.random()*40 + 10;
+            bar.style.height = height + "px";
+        }, 200 + i*20);
+    });
+}
+
+function stopBars(){
+    bars.forEach(bar=>{
+        bar.classList.remove("active");
+        bar.style.height = "10px";
+    });
+}
+</script>
+
+</body>
+</html>
